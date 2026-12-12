@@ -1,6 +1,7 @@
 package org.microservice.taskservice.Service;
 
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.microservice.taskservice.Client.UserClient;
 import org.microservice.taskservice.Converter.TaskConverter;
 import org.microservice.taskservice.DTO.TaskDto;
@@ -15,6 +16,7 @@ import java.util.List;
 import java.util.Map;
 
 
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class TaskService {
@@ -28,7 +30,7 @@ public class TaskService {
 
         Task task = repository.findById(id).orElseThrow(() -> new notFoundException("task bulunamadı"));
 
-        System.out.println("userId: " + task.getUserId());
+        log.debug("Looking up owner of task {} (userId={})", id, task.getUserId());
 
         if (task.getUserId() == null) {
 
@@ -50,13 +52,8 @@ public class TaskService {
     public TaskDto findById(Integer id) {
 
         Task task = repository.findById(id).orElseThrow(() -> new notFoundException("task bulunamadı"));
-        TaskDto taskDto = new TaskDto();
 
-        taskDto.setId(task.getId());
-        taskDto.setTitle(task.getTitle());
-        taskDto.setUserId(task.getUserId());
-
-        return taskDto;
+        return TaskConverter.toDto(task);
     }
 
     public TaskDto create(TaskDto taskDto) {

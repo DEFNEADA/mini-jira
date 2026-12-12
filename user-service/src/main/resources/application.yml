@@ -12,7 +12,7 @@ spring:
   jpa:
     hibernate:
       ddl-auto: update
-    show-sql: true
+    show-sql: false
   cloud:
     openfeign:
       okhttp:
@@ -22,3 +22,9 @@ eureka:
   client:
     service-url:
       defaultZone: http://localhost:8761/eureka/
+logging:
+  structured:
+    format:
+      console: logstash
+  level:
+    org.microservice: INFO
